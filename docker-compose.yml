@@ -1,0 +1,15 @@
+services:
+  website:
+    image: httpd:2.4
+    container_name: day4-website
+    ports:
+      - "8080:80"
+    volumes:
+      - ./index.html:/usr/local/apache2/htdocs/index.html:ro
+
+  database:
+    image: mysql:8
+    container_name: day4-database
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: mary_day4_db
